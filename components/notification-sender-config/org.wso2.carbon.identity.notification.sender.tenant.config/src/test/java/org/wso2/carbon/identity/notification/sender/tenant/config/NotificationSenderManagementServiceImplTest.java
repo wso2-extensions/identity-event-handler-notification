@@ -1893,6 +1893,18 @@ public class NotificationSenderManagementServiceImplTest {
         notificationSenderManagementService.validateInputs(emailSender);
     }
 
+    @Test
+    public void testRebuildAuthHeaderWithNewTokenWithoutAuthentication()
+            throws NotificationSenderManagementException {
+
+        SMSSenderDTO smsSender = new SMSSenderDTO();
+        smsSender.setName("SMSPublisher");
+        smsSender.setProvider("Custom");
+        smsSender.setProviderURL("https://sms.example.com/send");
+
+        Assert.assertNull(notificationSenderManagementService.rebuildAuthHeaderWithNewToken(smsSender));
+    }
+
     @Test(expectedExceptions = NotificationSenderManagementClientException.class)
     public void testValidateInputsHttpProviderFailClientCredentialMissingTokenEndpoint()
             throws NotificationSenderManagementClientException {
