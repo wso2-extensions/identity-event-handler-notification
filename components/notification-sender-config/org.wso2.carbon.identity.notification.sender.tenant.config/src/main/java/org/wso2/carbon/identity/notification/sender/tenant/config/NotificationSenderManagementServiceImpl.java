@@ -784,6 +784,11 @@ public class NotificationSenderManagementServiceImpl implements NotificationSend
     public Header rebuildAuthHeaderWithNewToken(SMSSenderDTO smsSender) throws NotificationSenderManagementException {
 
         Authentication authentication = smsSender.getAuthentication();
+        if (authentication == null) {
+            // The sender has no authentication configured (e.g. credentials passed as static headers), so there is
+            // no header to rebuild.
+            return null;
+        }
         if (authentication.getType() != Authentication.Type.CLIENT_CREDENTIAL
                 && authentication.getType() != Authentication.Type.PASSWORD_CREDENTIAL) {
             return authentication.buildAuthenticationHeader();
