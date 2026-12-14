@@ -160,6 +160,8 @@ public class NotificationSenderManagementConstants {
     public static final String SMTP_HOST_PROPERTY = "mail.smtp.host";
     public static final String SMTP_PORT_PROPERTY = "mail.smtp.port";
     public static final String HTTP_URL_PROPERTY = "http.url";
+    // Marks a publisher created from a tenant's notification sender.
+    public static final String TENANT_CONFIGURED_PROPERTY = "tenant.configured";
     public static final String CONSTANT_HTTP_POST = "HttpPost";
     public static final String CONSTANT_HTTP_PUT = "HttpPut";
     public static final String CHANNEL_TYPE_PROPERTY = "channel.type";

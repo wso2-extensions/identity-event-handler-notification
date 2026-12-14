@@ -153,6 +153,7 @@ import static org.wso2.carbon.identity.notification.sender.tenant.config.Notific
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.STATISTICS_KEY;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.STREAM_NAME;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.STREAM_VERSION;
+import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.TENANT_CONFIGURED_PROPERTY;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.TEXT;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.TO;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.TOKEN_ENDPOINT;
@@ -526,6 +527,7 @@ public class NotificationSenderUtils {
         to.setAttributeNode(eventAdapterTypeAttr);
         // Take adapter properties to a map.
         Map<String, String> adapterProperties = new HashMap<>();
+        adapterProperties.put(TENANT_CONFIGURED_PROPERTY, Boolean.TRUE.toString());
         adapterProperties.put(EMAIL_ADDRESS_PROPERTY, EMAIL_ADDRESS_VALUE);
         adapterProperties.put(EMAIL_TYPE_PROPERTY, EMAIL_TYPE_VALUE);
         adapterProperties.put(EMAIL_SUBJECT_PROPERTY, EMAIL_SUBJECT_VALUE);
@@ -597,6 +599,7 @@ public class NotificationSenderUtils {
         to.setAttributeNode(eventAdapterTypeAttr);
         // Take adapter properties to a map.
         Map<String, String> adapterProperties = new HashMap<>();
+        adapterProperties.put(TENANT_CONFIGURED_PROPERTY, Boolean.TRUE.toString());
         if (StringUtils.isNotBlank(emailSender.getProviderURL())) {
             adapterProperties.put(HTTP_URL_PROPERTY, emailSender.getProviderURL());
         } else {

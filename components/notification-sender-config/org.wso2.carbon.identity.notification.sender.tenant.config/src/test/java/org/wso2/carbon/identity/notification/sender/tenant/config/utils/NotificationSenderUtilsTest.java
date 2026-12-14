@@ -27,6 +27,7 @@ import org.testng.annotations.Test;
 import org.wso2.carbon.identity.configuration.mgt.core.model.Attribute;
 import org.wso2.carbon.identity.configuration.mgt.core.model.Resource;
 import org.wso2.carbon.identity.notification.sender.tenant.config.dto.Authentication;
+import org.wso2.carbon.identity.notification.sender.tenant.config.dto.EmailSenderDTO;
 import org.wso2.carbon.identity.notification.sender.tenant.config.dto.SMSSenderDTO;
 import org.wso2.carbon.identity.notification.sender.tenant.config.internal.NotificationSenderTenantConfigDataHolder;
 import org.wso2.carbon.identity.secret.mgt.core.SecretManager;
@@ -35,6 +36,8 @@ import org.wso2.carbon.identity.secret.mgt.core.exception.SecretManagementExcept
 import org.wso2.carbon.identity.secret.mgt.core.model.ResolvedSecret;
 import org.wso2.carbon.identity.secret.mgt.core.model.SecretType;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -52,6 +55,8 @@ import static org.wso2.carbon.identity.notification.sender.tenant.config.Notific
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.AUTH_TYPE_PREFIX;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.REFRESH_TOKEN_PROP;
 import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.SMS_PROVIDER;
+import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.STREAM_NAME;
+import static org.wso2.carbon.identity.notification.sender.tenant.config.NotificationSenderManagementConstants.STREAM_VERSION;
 
 /**
  * Unit tests for the SMS authentication credential encryption/decryption logic in {@link NotificationSenderUtils}.
@@ -365,5 +370,22 @@ public class NotificationSenderUtilsTest {
         Assert.assertNull(smsSenderDTO.getAuthentication());
         verify(secretManager, never()).isSecretExist(anyString(), anyString());
         verify(secretResolveManager, never()).getResolvedSecret(anyString(), anyString());
+    }
+
+    @Test
+    public void testGenerateEmailPublisherMarksTenantConfigured() throws Exception {
+
+        EmailSenderDTO emailSender = new EmailSenderDTO();
+        emailSender.setName("EmailPublisher");
+        emailSender.setSmtpServerHost("smtp.example.com");
+        Map<String, String> properties = new HashMap<>();
+        properties.put(STREAM_NAME, "id_gov_notify_stream");
+        properties.put(STREAM_VERSION, "1.0.0");
+        emailSender.setProperties(properties);
+
+        try (InputStream publisher = NotificationSenderUtils.generateEmailPublisher(emailSender)) {
+            String xml = new String(publisher.readAllBytes(), StandardCharsets.UTF_8);
+            Assert.assertTrue(xml.contains("<property name=\"tenant.configured\">true</property>"), xml);
+        }
     }
 }
